@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Purushottam Gajurel – CS undergraduate, web developer, and deep learning enthusiast from Nepal."
+    />
+    <meta
+      name="keywords"
+      content="Purushottam Gajurel, web developer, deep learning, Node.js, Nepal"
+    />
+    <meta name="author" content="Purushottam Gajurel" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Purushottam Gajurel | Web Developer" />
+    <meta
+      property="og:description"
+      content="CS undergraduate, web developer, and deep learning enthusiast."
+    />
+    <meta property="og:type" content="website" />
+    <title>Purushottam Gajurel | Web Developer</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">@propurushottam</div>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <h1>Hi there, I'm Purushottam Gajurel</h1>
+        <p class="subtitle" id="subtitle">Web Developer</p>
+        <a href="/projects" class="btn">View My Works</a>
+      </section>
+
+      <section style="background: #fff; padding: 3rem 2rem; text-align: center">
+        <h2 style="color: #003c7c; margin-bottom: 1.5rem">Quick Stats</h2>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+          "
+        >
+          <div>
+            <p style="font-size: 2.5rem; font-weight: 800; color: #08cd36">5</p>
+            <p>Projects</p>
+          </div>
+          <div>
+            <p style="font-size: 2.5rem; font-weight: 800; color: #08cd36">
+              CS
+            </p>
+            <p>Undergraduate</p>
+          </div>
+          <div>
+            <p style="font-size: 2.5rem; font-weight: 800; color: #08cd36">
+              NPL
+            </p>
+            <p>Nepal</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Made with ❤️ by <strong>Purushottam Gajurel</strong></p>
+        <p>© 2026 All Rights Reserved.</p>
+        <div class="social-links">
+          <a href="https://github.com/purushottam061" target="_blank">GitHub</a>
+          <a
+            href="https://linkedin.com/in/purushottam-gajurel-6a271725a"
+            target="_blank"
+            >LinkedIn</a
+          >
+          <a href="https://facebook.com/purushottam.gajurel.372" target="_blank"
+            >Facebook</a
+          >
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const subtitles = [
+        "Web Developer",
+        "Deep Learning Enthusiast",
+        "CS Undergraduate",
+        "Researcher",
+        "Learner",
+      ];
+      let i = 0;
+      setInterval(() => {
+        i = (i + 1) % subtitles.length;
+        document.getElementById("subtitle").textContent = subtitles[i];
+      }, 1500);
+    </script>
+  </body>
+</html>

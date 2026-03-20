@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Projects built by Purushottam Gajurel – LMS, Astronomica, myMusicPlay, and more."
+    />
+    <meta name="robots" content="index, follow" />
+    <title>Projects | Purushottam Gajurel</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">@propurushottam</div>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="projects">
+        <h2>My Projects</h2>
+        <div id="projects-container" class="projects-grid">
+          <p class="loading">Loading projects...</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>Made with ❤️ by <strong>Purushottam Gajurel</strong></p>
+        <p>© 2026 All Rights Reserved.</p>
+      </footer>
+    </main>
+
+    <script>
+      async function loadProjects() {
+        try {
+          const response = await fetch("/api/projects");
+          const projects = await response.json();
+          const container = document.getElementById("projects-container");
+          container.innerHTML = projects
+            .map(
+              (p) => `
+          <div class="project-card">
+            <h3>${p.title}</h3>
+            <p>${p.description}</p>
+            <div>
+              ${p.tech_stack
+                .split(",")
+                .map((t) => `<span class="tech-badge">${t.trim()}</span>`)
+                .join("")}
+            </div>
+            <a href="${p.github_url}" target="_blank">View on GitHub →</a>
+          </div>
+        `,
+            )
+            .join("");
+        } catch (err) {
+          document.getElementById("projects-container").innerHTML =
+            '<p class="loading" style="color:red;">Could not load projects.</p>';
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", loadProjects);
+    </script>
+  </body>
+</html>
